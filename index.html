@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+        }
+        .bt{
+            height: 50px;
+            width:50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sizing An Image</h1>
+    <p id="para">Increase or Decrease the below image by clicking + or -</p>
+    <img src="cal.jpg" alt="Image" id="img" width="100px" height="100px">
+    <p id="size">Width: 100px</p>
+    <button onclick="minus()" class="bt">-</button>
+    <label>5PX</label>
+    <button onclick="plus()" class="bt">+</button>
+    <script>
+        let image=document.getElementById("img");
+        let size=document.getElementById("size");
+        let p=document.getElementById("para");
+        let currentWidth = 100; 
+        function plus() { 
+            currentWidth += 5; 
+            image.style.width = currentWidth + "px"; 
+            image.style.height = currentWidth + "px"; 
+            size.innerText = "Width: " + currentWidth + "px"; 
+        } 
+        function minus() { 
+            if (currentWidth > 10) { // prevent too small 
+                currentWidth -= 5; 
+                image.style.width = currentWidth + "px"; 
+                image.style.height = currentWidth + "px"; 
+                size.innerText = "Width: " + currentWidth + "px"; 
+            }
+            if(currentWidth<=10){
+                p.textContent="Too Small";
+                p.style.color="red";
+            } 
+        }
+    </script>
+</body>
+</html>
